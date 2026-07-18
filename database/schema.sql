@@ -1,0 +1,8 @@
+-- database/schema.sql
+-- Comments detailing PostgreSQL relational schemas structure:
+-- TODO: Implement User (Admin) table
+-- TODO: Implement Student table
+-- TODO: Implement StudentFace table (using pgvector vectors)
+-- TODO: Implement Attendance log records
+-- TODO: Implement UnknownVisitor index
+-- TODO: Implement ActivityLog audits

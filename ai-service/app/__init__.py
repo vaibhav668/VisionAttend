@@ -1,0 +1,1 @@
+"""AI Inference Microservice module."""

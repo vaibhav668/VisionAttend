@@ -1,0 +1,3 @@
+-- database/seed.sql
+-- Seed script guidelines:
+-- TODO: Write scripts seeding initial config settings and default admin
