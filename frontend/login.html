@@ -3,15 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VisionAttend - AI Campus Attendance System</title>
+
+    <title>VisionAttend | Administrator Login</title>
+
+    <!-- Your CSS -->
     <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
-    <div class="glass-panel" style="max-width: 800px; margin: 40px auto; text-align: center;">
-        <h1>VisionAttend - Admin Login</h1>
-        <p style="color: var(--text-muted); margin-top: 10px;">Boilerplate page layout. TODO: Connect JavaScript models.</p>
-        <a href="./index.html" style="color: var(--accent); text-decoration: none; margin-top: 20px; display: inline-block;">Back to Main Dashboard</a>
+
+    <div class="glass-panel login-container">
+
+        <img
+            src="./assets/images/club-logo.jpeg"
+            alt="VisionAttend Club Logo"
+            class="club-logo"
+        >
+
+        <h1>VisionAttend</h1>
+
+        <p class="subtitle">
+            Administrator Login
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    class="form-input"
+                    placeholder="Enter Username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-input"
+                        placeholder="Enter Password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="toggle-password"
+                        aria-label="Show Password"
+                    >
+                        <i class ="fa-solid fa eye"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                Login
+            </button>
+
+            <p id="successMessage"></p>
+
+        </form>
+
     </div>
+
     <script src="./assets/js/main.js"></script>
+
 </body>
 </html>
