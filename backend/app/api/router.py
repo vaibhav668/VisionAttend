@@ -2,7 +2,7 @@
 Main routing coordinator linking sub-modules.
 """
 from fastapi import APIRouter
-from .routes import auth, students, attendance, dashboard, analytics, visitors, settings
+from .routes import auth, students, attendance, dashboard, analytics, visitors, settings, monitoring
 
 api_router = APIRouter()
 
@@ -14,3 +14,4 @@ api_router.include_router(dashboard.router, prefix="/dashboard", tags=["Dashboar
 api_router.include_router(analytics.router, prefix="/analytics", tags=["Analytics"])
 api_router.include_router(visitors.router, prefix="/visitors", tags=["Unknown Visitors"])
 api_router.include_router(settings.router, prefix="/settings", tags=["Settings"])
+api_router.include_router(monitoring.router, prefix="/monitoring", tags=["Monitoring"])
