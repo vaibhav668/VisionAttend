@@ -11,6 +11,81 @@
         <h1>VisionAttend - Student Registration Index</h1>
         <p style="color: var(--text-muted); margin-top: 10px;">Boilerplate page layout. TODO: Connect JavaScript models.</p>
         <a href="./index.html" style="color: var(--accent); text-decoration: none; margin-top: 20px; display: inline-block;">Back to Main Dashboard</a>
+        <div class="toolbar">
+
+            <input
+                type="text"
+                id="searchStudent"
+                placeholder="Search Student by Name, College ID or Phone Number">
+
+            <button id="addStudentBtn">
+                Add Student
+            </button>
+
+        </div>
+
+        <table class="student-table">
+
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Student Name</th>
+                    <th>College ID</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>Section</th>
+                    <th>Phone Number</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>
+                        <img src="" alt="Student Photo">
+                    </td>
+
+                    <td>Rahul Sharma</td>
+                    <td>CSE001</td>
+                    <td>CSE</td>
+                    <td>2nd</td>
+                    <td>A</td>
+                    <td>9876543210</td>
+                    <td>Active</td>
+
+                    <td>
+                        <button>Edit</button>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <img src="" alt="Student Photo">
+                    </td>
+
+                    <td>Priya Singh</td>
+                    <td>CSE002</td>
+                    <td>CSE</td>
+                    <td>1st</td>
+                    <td>B</td>
+                    <td>9876501234</td>
+                    <td>Inactive</td>
+
+                    <td>
+                        <button>Edit</button>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <br>
+
     </div>
     <script src="./assets/js/main.js"></script>
 </body>
