@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VisionAttend - AI Campus Attendance System</title>
     <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/students.css">
+
 </head>
 <body>
     <div class="glass-panel" style="max-width: 800px; margin: 40px auto; text-align: center;">
@@ -53,8 +55,12 @@
                     <td>2nd</td>
                     <td>A</td>
                     <td>9876543210</td>
-                    <td>Active</td>
+                    <td>
+                        <span class="status status-active">Active</span>
+                    </td>
 
+
+    
                     <td>
                         <button>Edit</button>
                         <button>Delete</button>
@@ -72,11 +78,16 @@
                     <td>1st</td>
                     <td>B</td>
                     <td>9876501234</td>
-                    <td>Inactive</td>
-
                     <td>
-                        <button>Edit</button>
-                        <button>Delete</button>
+                        <span class="status status-inactive">Inactive</span>
+                    </td>
+
+
+   
+                    <td>
+                       <button class="edit-btn">Edit</button>
+                       <button class="delete-btn">Delete</button> 
+
                     </td>
                 </tr>
 
