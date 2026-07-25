@@ -1,0 +1,383 @@
+/* ==========================
+   STUDENT MANAGEMENT PAGE
+========================== */
+
+:root {
+    --panel-bg: rgba(255, 255, 255, 0.08);
+    --panel-border: rgba(255, 255, 255, 0.14);
+    --table-border: rgba(255, 255, 255, 0.08);
+    --text-soft: rgba(255, 255, 255, 0.78);
+
+    --accent: #319795;
+    --accent-hover: #2c7a7b;
+
+    --edit: #2563c9;
+    --delete: #ef4444;
+    --success: #22c55e;
+    --warning: #f59e0b;
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+
+    --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.18);
+
+    --transition: 0.25s ease;
+}
+
+/* ==========================
+   Main Panel
+========================== */
+
+.glass-panel {
+    max-width: 1400px !important;
+    width: 100%;
+
+    text-align: left !important;
+
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+
+    border-radius: var(--radius-lg);
+
+    padding: 28px;
+
+    box-shadow: var(--shadow-lg);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-panel h1 {
+    text-align: center;
+    margin-bottom: 10px;
+
+    color: #fff;
+
+    font-size: 2rem;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+}
+
+.glass-panel p {
+    text-align: center;
+    color: var(--text-soft);
+
+    margin-bottom: 18px;
+}
+
+.glass-panel a {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* ==========================
+   Toolbar
+========================== */
+
+.toolbar {
+    display: flex;
+    gap: 15px;
+
+    margin: 25px 0;
+
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#searchStudent {
+    flex: 1;
+    min-width: 260px;
+
+    padding: 14px 16px;
+
+    border-radius: var(--radius-md);
+
+    border: 1px solid var(--panel-border);
+
+    background: rgba(255, 255, 255, 0.06);
+
+    color: var(--text-soft);
+
+    outline: none;
+
+    font-size: 15px;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+#searchStudent::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#searchStudent:focus {
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 4px rgba(49, 151, 149, 0.18);
+
+    background: rgba(255, 255, 255, 0.09);
+}
+
+#addStudentBtn {
+    background:
+        linear-gradient(
+            135deg,
+            var(--accent),
+            var(--accent-hover)
+        );
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 22px;
+
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+
+    box-shadow:
+        0 10px 24px rgba(49, 151, 149, 0.28);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        filter var(--transition);
+}
+
+#addStudentBtn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 28px rgba(49, 151, 149, 0.34);
+}
+
+#addStudentBtn:active {
+    transform: translateY(0);
+}
+
+/* ==========================
+   Table
+========================== */
+
+.student-table {
+    width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    margin-top: 15px;
+
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.student-table thead {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.student-table th {
+    padding: 16px;
+
+    color: var(--accent);
+
+    text-align: left;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.6px;
+}
+
+.student-table td {
+    padding: 16px;
+
+    border-bottom:
+        1px solid var(--table-border);
+
+    color: var(--text-soft);
+
+    vertical-align: middle;
+}
+
+.student-table tbody tr {
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+/* Zebra Rows */
+
+.student-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.student-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================
+   Student Photo
+========================== */
+
+.student-table img {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 2px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================
+   Status Badges
+========================== */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+    font-size: 13px;
+
+    line-height: 1;
+}
+
+.status-active {
+    color: var(--success);
+
+    background: rgba(34, 197, 94, 0.12);
+
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.status-inactive {
+    color: var(--warning);
+
+    background: rgba(245, 158, 11, 0.12);
+
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* ==========================
+   Action Buttons
+========================== */
+
+.student-table td:last-child {
+    white-space: nowrap;
+}
+
+.edit-btn,
+.delete-btn {
+    border: none;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    color: white;
+
+    margin-right: 6px;
+
+    font-weight: 600;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        opacity var(--transition);
+}
+
+.edit-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #2563eb
+        );
+
+    box-shadow:
+        0 8px 18px rgba(59, 130, 246, 0.22);
+}
+
+.delete-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+
+    box-shadow:
+        0 8px 18px rgba(239, 68, 68, 0.22);
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.96;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width: 1100px) {
+
+    .student-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .glass-panel {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .glass-panel h1 {
+        font-size: 1.6rem;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #searchStudent,
+    #addStudentBtn {
+        width: 100%;
+    }
+}
