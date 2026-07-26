@@ -1,0 +1,526 @@
+/* ==========================
+   LIVE MONITORING PAGE
+========================== */
+
+:root {
+    --panel-bg: rgba(255, 255, 255, 0.08);
+    --panel-border: rgba(255, 255, 255, 0.14);
+    --table-border: rgba(255, 255, 255, 0.08);
+    --text-soft: rgba(255, 255, 255, 0.78);
+
+    --accent: #319795;
+    --accent-hover: #2c7a7b;
+
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+
+    --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.18);
+
+    --transition: 0.25s ease;
+}
+
+/* ==========================
+   Main Panel
+========================== */
+
+.glass-panel {
+
+    max-width: 1400px !important;
+    width: 100%;
+
+    text-align: left !important;
+
+    background: var(--panel-bg);
+
+    border: 1px solid var(--panel-border);
+
+    border-radius: var(--radius-lg);
+
+    padding: 28px;
+
+    box-shadow: var(--shadow-lg);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-panel h1 {
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    color: #fff;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+}
+
+.glass-panel p {
+
+    text-align: center;
+
+    color: var(--text-soft);
+
+    margin-bottom: 18px;
+}
+
+.glass-panel a {
+
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+}
+
+/* ==========================
+   Section Headings
+========================== */
+
+.camera-section h2,
+.recognition-card h2,
+.detections-section h2,
+.status-section h2 {
+
+    color: var(--accent);
+
+    margin-bottom: 18px;
+
+    font-size: 1.3rem;
+
+    font-weight: 700;
+}
+
+/* ==========================
+   Camera + Recognition
+========================== */
+
+.monitor-grid {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 24px;
+
+    margin-top: 25px;
+}
+
+/* ==========================
+   Camera Feed
+========================== */
+
+.camera-box {
+
+    position: relative;
+
+    background: rgba(255,255,255,0.04);
+
+    border: 1px solid var(--panel-border);
+
+    border-radius: var(--radius-md);
+
+    min-height: 350px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.camera-box:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.camera-placeholder {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    color: var(--text-soft);
+}
+
+.camera-icon {
+
+    font-size: 70px;
+
+    margin-bottom: 12px;
+}
+
+/* ==========================
+   Live Badge
+========================== */
+
+.live-badge {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    background: rgba(239, 68, 68, 0.15);
+
+    color: #ff6b6b;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.live-dot {
+
+    width: 10px;
+
+    height: 10px;
+
+    background: red;
+
+    border-radius: 50%;
+
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+
+    0% {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+    50% {
+
+        opacity: .4;
+
+        transform: scale(.8);
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+/* ==========================
+   Camera Controls
+========================== */
+
+.camera-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.camera-controls button {
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-weight: 600;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+#startCameraBtn {
+
+    background: linear-gradient(
+        135deg,
+        #22c55e,
+        #16a34a
+    );
+
+    box-shadow: 0 8px 18px rgba(34, 197, 94, 0.25);
+}
+
+#stopCameraBtn {
+
+    background: linear-gradient(
+        135deg,
+        #ef4444,
+        #dc2626
+    );
+
+    box-shadow: 0 8px 18px rgba(239, 68, 68, 0.25);
+}
+
+.camera-controls button:hover {
+
+    transform: translateY(-2px);
+}
+
+.camera-controls button:active {
+
+    transform: scale(0.98);
+}
+
+/* ==========================
+   Recognition Card
+========================== */
+
+.recognition-card {
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--panel-border);
+
+    border-radius: var(--radius-md);
+
+    padding: 24px;
+
+    text-align: center;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.recognition-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.18);
+}
+.recognition-card img {
+
+    width: 120px;
+
+    height: 120px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    margin: 18px auto;
+
+    display: block;
+
+    border: 3px solid var(--accent);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.student-details p {
+
+    margin: 12px 0;
+
+    color: var(--text-soft);
+
+    text-align: left;
+
+    line-height: 1.5;
+}
+
+.present {
+
+    color: var(--success);
+
+    font-weight: bold;
+}
+
+/* ==========================
+   Recent Detections
+========================== */
+
+.monitor-table {
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    background: rgba(255,255,255,0.03);
+
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+}
+
+.monitor-table tbody tr:nth-child(even) {
+
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.monitor-table th {
+
+    padding: 16px;
+
+    text-align: left;
+
+    color: var(--accent);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    font-weight: 700;
+}
+
+.monitor-table td {
+
+    padding: 16px;
+
+    color: var(--text-soft);
+
+    border-bottom: 1px solid var(--table-border);
+}
+
+.monitor-table tbody tr {
+
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.monitor-table tbody tr:hover {
+
+    background: rgba(255, 255, 255, 0.05);
+
+    transform: translateY(-1px);
+}
+
+/* ==========================
+   System Status
+========================== */
+
+.status-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-top: 25px;
+}
+
+.status-card {
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--panel-border);
+
+    border-radius: var(--radius-md);
+
+    padding: 20px;
+
+    text-align: center;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.status-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+       0 12px 24px rgba(0,0,0,0.18);
+}
+
+.status-card h3 {
+
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+.status-card p {
+
+    color: var(--success);
+
+    font-weight: 700;
+
+    margin: 0;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width: 900px) {
+
+    .monitor-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .status-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .camera-controls {
+
+        flex-direction: column;
+    }
+
+    .camera-controls button {
+
+        width: 100%;
+    }
+
+    .monitor-table {
+
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+    }
+}

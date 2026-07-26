@@ -3,15 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VisionAttend - AI Campus Attendance System</title>
+    <title>VisionAttend - Live Monitoring</title>
+
     <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/monitoring.css">
 </head>
+
 <body>
-    <div class="glass-panel" style="max-width: 800px; margin: 40px auto; text-align: center;">
-        <h1>VisionAttend - Real-Time Webcam Monitor</h1>
-        <p style="color: var(--text-muted); margin-top: 10px;">Boilerplate page layout. TODO: Connect JavaScript models.</p>
-        <a href="./index.html" style="color: var(--accent); text-decoration: none; margin-top: 20px; display: inline-block;">Back to Main Dashboard</a>
+
+    <div class="glass-panel">
+
+        <h1>VisionAttend - Live Monitoring</h1>
+
+        <p>
+            Monitor attendance in real-time using AI face recognition.
+        </p>
+
+        <a href="./index.html">
+            ← Back to Main Dashboard
+        </a>
+
+        <!-- ==========================
+             CAMERA + RECOGNITION
+        =========================== -->
+
+        <div class="monitor-grid">
+
+            <!-- Camera Feed -->
+
+            <div class="camera-section">
+
+                <h2>Camera Feed</h2>
+
+                <div class="camera-box">
+
+                    <div class="live-badge">
+                        <span class="live-dot"></span>
+                        LIVE
+                    </div>
+
+                    <div class="camera-placeholder">
+                        <div class="camera-icon">📷</div>
+                        <p>Camera Feed Placeholder</p>
+
+                    </div>
+
+                </div>
+
+                <div class="camera-controls">
+
+                    <button id="startCameraBtn">
+                        ▶ Start Camera
+                    </button>
+
+                    <button id="stopCameraBtn">
+                        ■ Stop Camera
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recognition Card -->
+
+            <div class="recognition-card">
+
+                <h2>Recognition Card</h2>
+
+                <img 
+                    id ="studentPhoto" 
+                    src="./assets/images/profile-img.png" 
+                    alt="Student Photo">
+
+                <div class="student-details">
+
+                    <p>
+                        <strong>Name:</strong> 
+                        <span id="studentName">Riddhi Saurana</span>
+                   </p>
+
+                    <p>
+                        <strong>College ID:</strong> 
+                        <span id="studentID">2500341</span>
+                    </p>
+
+                    <p>
+                        <strong>Branch:</strong> 
+                        <span id="studentBranch">EE</span>
+                    </p>
+
+                    <p>
+                        <strong>Confidence:</strong>
+                        <span id="confidence">98.4%</span>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        <span class="present" id="attendanceStatus">
+                            Present
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================
+             RECENT DETECTIONS
+        =========================== -->
+
+        <div class="detections-section">
+
+            <h2>Recent Detections</h2>
+
+            <table class="monitor-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Time</th>
+
+                        <th>Student</th>
+
+                        <th>College ID</th>
+
+                        <th>Confidence</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="detectionTable">
+
+                    <tr>
+
+                        <td>10:12 AM</td>
+
+                        <td>Rahul Sharma</td>
+
+                        <td>CSE001</td>
+
+                        <td>98.4%</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>10:15 AM</td>
+
+                        <td>Priya Singh</td>
+
+                        <td>CSE002</td>
+
+                        <td>97.1%</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>10:20 AM</td>
+
+                        <td>Aman Verma</td>
+
+                        <td>CSE003</td>
+
+                        <td>96.8%</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ==========================
+             SYSTEM STATUS
+        =========================== -->
+
+        <div class="status-section">
+
+            <h2>System Status</h2>
+
+            <div class="status-grid">
+
+                <div class="status-card">
+
+                    <h3>Camera</h3>
+
+                    <p id="cameraStatus">
+                        🟢 Online
+                    </p>
+
+                </div>
+
+                <div class="status-card">
+
+                    <h3>AI Detection</h3>
+
+                    <p id="aiStatus">
+                        🟢 Running
+                    </p>
+
+                </div>
+
+                <div class="status-card">
+
+                    <h3>Database</h3>
+
+                    <p>
+                        🟢 Connected
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
     <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/monitoring.js"></script>
+
 </body>
 </html>
